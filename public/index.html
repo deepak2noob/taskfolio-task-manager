@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c35">
+  <title>Taskfolio · My task desk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap mast-inner">
+    <span class="brand"><span class="book" aria-hidden="true"></span>Taskfolio</span>
+    <time id="today"></time>
+  </div></header>
+  <main class="wrap">
+    <h1>My task desk<span aria-hidden="true">.</span></h1>
+    <div class="desk">
+      <section class="ledger" aria-labelledby="list-title">
+        <div class="section-head"><h2 id="list-title">Task list</h2><span class="count" id="count"></span></div>
+        <div class="search-box"><span class="glass" aria-hidden="true"></span>
+          <input id="search" type="search" aria-label="Search tasks" placeholder="Search titles or notes…">
+        </div>
+        <div class="filters" role="group" aria-label="Filter by status">
+          <button type="button" data-filter="" aria-pressed="true">All tasks</button>
+          <button type="button" data-filter="todo" aria-pressed="false">To do</button>
+          <button type="button" data-filter="doing" aria-pressed="false">In progress</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <div id="list-state" class="list-state" aria-live="polite">
+          <div class="paper-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3 id="state-title">Loading tasks…</h3><p id="state-note"></p>
+          <button type="button" class="secondary" id="retry" hidden>Try again</button>
+        </div>
+        <ul id="tasks"></ul>
+      </section>
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="pad-spine" aria-hidden="true"></div>
+        <div class="pad-body">
+          <h2 id="editor-title">New task</h2>
+          <form id="task-form">
+            <label for="title">Task title</label>
+            <input id="title" name="title" required maxlength="120" placeholder="What needs doing?">
+            <label for="notes">Notes <small>Optional</small></label>
+            <textarea id="notes" name="notes" maxlength="1000" rows="3" placeholder="Add a little detail…"></textarea>
+            <label for="status">Status</label>
+            <select id="status" name="status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select>
+            <p id="form-error" class="error" role="alert"></p>
+            <div class="actions"><button class="primary" id="save">Add task</button>
+            <button type="button" class="secondary" id="cancel" hidden>Cancel</button></div>
+          </form>
+        </div>
+      </section>
+    </div>
+    <p id="feedback" role="status"></p>
+  </main>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">Delete task?</h2>
+    <p id="delete-name"></p><div class="actions">
+    <button type="button" class="secondary" id="keep" autofocus>Keep task</button>
+    <button type="button" class="danger" id="delete-confirm">Delete</button></div>
+  </dialog>
+</body>
+</html>
